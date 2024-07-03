@@ -1,5 +1,5 @@
-## data flow
-
+# Data flow
+## Markdown processing
 - Each file will be extract the entire content as string. 
 - Go through marked.js lexer get the lexer result.
 - The lexer result themself will be filtered, get only those with checkbox/conditionally true with path filtered rule.
@@ -14,4 +14,23 @@ export interface TokenWithFile {
 ```
 
 
-## 
+## Chrono.js timeline extractor.
+- each `Token` in TokenWithfile object will include a text. Which actually a single sentences  if marked.js lexer work - and also a task with checkbox. We pass it to Chrono.js object. parse it. We will receive an array of Chrono parsed result. 
+- Note that each element in this array will store a time range. So it maybe an empty array if this task didn't contain time that can be parse. 
+- No matter we can parse it or not. We will store them in the new form of data. Empty chrono results will store as null object
+
+```typescript
+export type SmartGanttParsedResults = {
+	parsedResults: ParsedResult[]|null,
+	rawText:string
+
+}
+
+export type TimelineExtractorResult = {
+	token:Token,
+	file:TFile,
+	parsedResultsAndRawText: SmartGanttParsedResults,
+
+}
+```
+
