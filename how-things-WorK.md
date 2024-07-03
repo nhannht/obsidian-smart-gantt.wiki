@@ -44,4 +44,22 @@ export type TimelineExtractorResult = {
 }
 ```
 
+## Settings
+
+Settings/Config themself is stored:
+- in the code block if inline plot
+- in the local storage if sidebar
+
+The datatype of settings will be
+
+```typescript 
+export interface SmartGanttSettings {
+	pathListFilter: String[],
+	todoShowQ: boolean,
+	doneShowQ: boolean
+
+}
+```
+
+
 
